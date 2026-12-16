@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper."
+title: "Cross-mould transfer of quality prediction models in injection moulding"
+type: software
+license: MIT
+repository-code: "https://github.com/USERNAME/cross-mould-transfer"
+authors:
+  - family-names: Boakye
+    given-names: Prince Nana
+    affiliation: Sunway University
+  - family-names: Hafizh
+    given-names: Hadyan
+    affiliation: Sunway University
+  - family-names: Lohar
+    given-names: Pintu
+    affiliation: Sunway University
+  - family-names: Abdul Majeed
+    given-names: Anwar P.P.
+    affiliation: Sunway University
+preferred-citation:
+  type: article
+  title: "Benchmarking Cross-Mould Transferability of Quality Prediction Models in Injection Moulding: A Zero-Shot and Few-Shot Study"
+  journal: "Journal of Manufacturing Systems"
+  status: submitted
+  authors:
+    - family-names: Boakye
+      given-names: Prince Nana
+    - family-names: Hafizh
+      given-names: Hadyan
+    - family-names: Lohar
+      given-names: Pintu
+    - family-names: Abdul Majeed
+      given-names: Anwar P.P.
