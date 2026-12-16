@@ -3,7 +3,7 @@ message: "If you use this code, please cite the paper."
 title: "Cross-mould transfer of quality prediction models in injection moulding"
 type: software
 license: MIT
-repository-code: "https://github.com/USERNAME/cross-mould-transfer"
+repository-code: "https://github.com/nanaboak/cross-mould-transfer"
 authors:
   - family-names: Boakye
     given-names: Prince Nana
