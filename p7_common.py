@@ -2,8 +2,6 @@
 Shared code of the cross-mould transfer pipeline: data preparation, the KAN and MLP
 estimators, KAN grid coverage, statistics and figure style.
 
-The model bundles written by the training stage are pickled with the classes
-defined here, so the module name (p7_common) must not change.
 """
 
 import os
@@ -641,8 +639,9 @@ def _train_network(est, net, X, y, groups=None, grid_update=False):
         if grid_update and epoch == est.grid_update_epoch:
             net.update_all_grids(X_tr)
             est.grid_updated_ = True
-            # The best state is restored after training. If it was saved before
-            # this epoch, the network keeps its initial grid on [-1, 1].
+            # Only states with the re-placed knots may be restored as the best
+            # state, so the deployed network keeps its updated grid.
+            best, no_improve, best_state = float("inf"), 0, None
         net.eval()
         with torch.no_grad():
             val = loss_fn(net(X_va), y_va).item()
@@ -652,7 +651,9 @@ def _train_network(est, net, X, y, groups=None, grid_update=False):
             best_state = copy.deepcopy(net.state_dict())
         else:
             no_improve += 1
-            if no_improve >= est.patience:
+            # No early stop before the grid update has happened.
+            hold = grid_update and epoch < est.grid_update_epoch
+            if no_improve >= est.patience and not hold:
                 break
     if best_state is not None:
         net.load_state_dict(best_state)
